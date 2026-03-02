@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Text Corrector | Elevate Your Writing</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Phosphor Icons (for elegant UI icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <main class="container">
+        <header class="glass-panel">
+            <h1><i class="ph ph-magic-wand"></i> Text Corrector</h1>
+
+        </header>
+
+        <div class="workspace">
+            <!-- Input Area -->
+            <section class="panel input-panel glass-panel">
+                <div class="panel-header">
+                    <h2>Original Text</h2>
+                    <div class="controls">
+                        <div class="select-wrapper">
+                            <i class="ph ph-globe"></i>
+                            <select id="language-select">
+                                <option value="English">English</option>
+                                <option value="French">Français</option>
+                                <option value="Spanish">Español</option>
+                                <option value="German">Deutsch</option>
+                                <option value="Arabic">العربية</option>
+                                <option value="Italian">Italiano</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <textarea id="source-text" placeholder="Paste your text here to be corrected..."></textarea>
+                <div class="panel-footer">
+                    <span id="char-count">0 characters</span>
+                    <button id="correct-btn" class="primary-btn">
+                        <span class="btn-text">Correct Text</span>
+                        <i class="ph-bold ph-sparkle"></i>
+                        <div class="loader hidden"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Output Area -->
+            <section class="panel output-panel glass-panel">
+                <div class="panel-header">
+                    <h2>Corrected Text</h2>
+                    <button id="copy-btn" class="icon-btn tooltip" data-tooltip="Copy to clipboard">
+                        <i class="ph ph-copy"></i>
+                    </button>
+                </div>
+                <div class="result-container relative">
+                    <textarea id="result-text" readonly
+                        placeholder="Your corrected text will appear here..."></textarea>
+
+                    <!-- Overlay for empty state / loading -->
+                    <div id="status-overlay" class="overlay">
+                        <div class="empty-state">
+                            <i class="ph ph-file-text"></i>
+                            <p>Ready to correct your writing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="toast" class="toast hidden">
+                    <i class="ph-fill ph-check-circle"></i>
+                    <span>Copied to clipboard!</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
