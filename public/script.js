@@ -1,3 +1,6 @@
+// ⚙️ UPDATE THIS with your Render backend URL after deployment
+const BACKEND_URL = 'https://YOUR-RENDER-APP-NAME.onrender.com';
+
 document.addEventListener('DOMContentLoaded', () => {
     // --- Elements ---
     const sourceText = document.getElementById('source-text');
@@ -39,14 +42,15 @@ document.addEventListener('DOMContentLoaded', () => {
         setLoadingState(true);
 
         try {
-            // Call Backend API
-            const response = await fetch('/api/correct', {
+            // Call Backend API on Render
+            const response = await fetch(`${BACKEND_URL}/api/correct`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({ text, language })
             });
+
 
             if (!response.ok) {
                 throw new Error(`Server responded with ${response.status}`);

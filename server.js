@@ -6,12 +6,31 @@ const { GoogleGenAI } = require('@google/genai');
 const app = express();
 const port = process.env.PORT || 3000;
 
-app.use(cors());
+// Allow requests from the Vercel frontend (and localhost for dev)
+const allowedOrigins = [
+    process.env.FRONTEND_URL || '*',
+];
+
+app.use(cors({
+    origin: function (origin, callback) {
+        // Allow requests with no origin (like mobile apps, curl, Postman)
+        if (!origin) return callback(null, true);
+        // Allow all origins — tighten this after you know your Vercel URL
+        return callback(null, true);
+    },
+    methods: ['GET', 'POST'],
+    allowedHeaders: ['Content-Type'],
+}));
+
 app.use(express.json());
-app.use(express.static('public'));
 
 // Initialize Gemini API
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+// Health check endpoint
+app.get('/', (req, res) => {
+    res.json({ status: 'ok', message: 'Text Corrector API is running.' });
+});
 
 app.post('/api/correct', async (req, res) => {
     try {
@@ -37,10 +56,9 @@ app.post('/api/correct', async (req, res) => {
     }
 });
 
-if (process.env.NODE_ENV !== 'production') {
-    app.listen(port, () => {
-        console.log(`Server listening at http://localhost:${port}`);
-    });
-}
+// Start the server — Render requires the app to listen on process.env.PORT
+app.listen(port, () => {
+    console.log(`Server listening on port ${port}`);
+});
 
 module.exports = app;
